@@ -26,3 +26,21 @@ Keep `venv/` and `artifacts/` out of Git via `.gitignore` (no secrets, keys, or 
 - **Local artifact (ignored):** `artifacts/task2_pipeline.joblib`
 - **Run:** `python src/task2_preprocessing_pipeline.py`
 - **Observed results:** SimpleImputer pipeline CV accuracy 0.87 +/- 0.01, KNNImputer CV accuracy 0.87 +/- 0.01, sample predictions for 3 raw rows [1 0 1].
+
+## Task 3 - Models: Supervised and Unsupervised
+- **Script:** `src/task3_models_supervised_unsupervised.py`
+- **Plot:** `outputs/task3_kmeans_elbow_silhouette.png`
+- **Report:** `reports/task3_results.md`
+- **Run:** `python src/task3_models_supervised_unsupervised.py`
+- **Note:** `xgboost` was not installed in this environment, so `HistGradientBoostingClassifier` was used as the fallback for the 4th classifier.
+
+| Model | Validation score |
+|---|---|
+| LogisticRegression (acc) | 0.8475 |
+| DecisionTreeClassifier (acc) | 0.8975 |
+| RandomForestClassifier (acc) | 0.9375 (OOB 0.9117) |
+| HistGradientBoosting fallback (acc) | 0.9275 |
+| LinearRegression (R2) | 0.9364 (RMSE 18567.8) |
+| Ridge alpha=10 (R2) | 0.9367 (RMSE 18518.1) |
+| Lasso alpha=50 (R2) | 0.9369 (RMSE 18497.1, 3/12 zero coefs) |
+| K-Means k=3 (silhouette) | 0.4016 |
