@@ -44,3 +44,12 @@ Keep `venv/` and `artifacts/` out of Git via `.gitignore` (no secrets, keys, or 
 | Ridge alpha=10 (R2) | 0.9367 (RMSE 18518.1) |
 | Lasso alpha=50 (R2) | 0.9369 (RMSE 18497.1, 3/12 zero coefs) |
 | K-Means k=3 (silhouette) | 0.4016 |
+
+## Task 4 - Evaluation and Tuning
+- **Script:** `src/task4_evaluation_tuning.py`
+- **Plot:** `outputs/task4_roc_curves.png`
+- **Report:** `reports/task4_results.md`
+- **Run:** `python src/task4_evaluation_tuning.py`
+- **Best model (test):** RandomForest (GridSearch) | ROC-AUC 0.8728 | F1 0.6441 | Acc 0.8950
+- **Threshold tuning (recall >= 0.75):** 0.3600 (precision 0.7500, recall 0.7500)
+- **Regression vs baseline (test):** MAE 13483.50, RMSE 17252.49, R2 0.9459 vs baseline (MAE 62232.43, RMSE 74188.92, R2 -0.0008)
